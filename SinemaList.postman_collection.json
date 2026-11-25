@@ -1,0 +1,166 @@
+{
+  "info": {
+    "name": "SinemaList API (PostgreSQL + Prisma) - 103022400097",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 GET / (Hello World)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/"
+      }
+    },
+    {
+      "name": "02 GET /films (6 film dari database)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/films"
+      }
+    },
+    {
+      "name": "03 GET /films/3 (ada)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/films/3"
+      }
+    },
+    {
+      "name": "04 GET /films/99 (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/films/99"
+      }
+    },
+    {
+      "name": "05 POST /films valid (201)",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/films",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"judul\": \"Agak Laen\",\n  \"genre\": \"Komedi\",\n  \"tahun\": 2024,\n  \"rating\": 8.2\n}"
+        }
+      }
+    },
+    {
+      "name": "06 POST /films tidak valid (400)",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/films",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"judul\": \"\",\n  \"genre\": \"Horor\",\n  \"tahun\": 1800,\n  \"rating\": 11,\n  \"sudahDitonton\": \"ya\"\n}"
+        }
+      }
+    },
+    {
+      "name": "07 GET /films/3 (sebelum PATCH)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/films/3"
+      }
+    },
+    {
+      "name": "08 PATCH /films/3 sudahDitonton true",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/films/3",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sudahDitonton\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "09 PATCH /films/99 (404)",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/films/99",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sudahDitonton\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "10 DELETE /films/6",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/films/6"
+      }
+    },
+    {
+      "name": "11 GET /films (setelah DELETE)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/films"
+      }
+    },
+    {
+      "name": "12 GET /films?ditonton=true",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/films?ditonton=true"
+      }
+    },
+    {
+      "name": "13 GET /films?ditonton=false",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/films?ditonton=false"
+      }
+    },
+    {
+      "name": "14 GET /statistik/films",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/statistik/films"
+      }
+    },
+    {
+      "name": "15 GET /statistik/films?minRating=8",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/statistik/films?minRating=8"
+      }
+    },
+    {
+      "name": "16 GET /films (setelah server di-restart)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/films"
+      }
+    }
+  ]
+}

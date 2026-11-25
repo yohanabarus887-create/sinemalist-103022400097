@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Film {
+  id            String   @id @default(uuid())
+  judul         String
+  genre         String
+  tahun         Int
+  rating        Float
+  sudahDitonton Boolean  @default(false)
+  dibuatPada    DateTime @default(now())
+  diubahPada    DateTime @updatedAt
+
+  @@map("films")
+}

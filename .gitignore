@@ -1,0 +1,11 @@
+/node_modules
+/dist
+/coverage
+.env
+*.zip
+.DS_Store
+*.log
+.vscode/
+.idea/
+*.bat
+PANDUAN.md
