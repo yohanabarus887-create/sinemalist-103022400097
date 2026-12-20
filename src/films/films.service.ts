@@ -8,40 +8,40 @@ import { Film } from './entities/film.entity';
 export class FilmsService {
   constructor(private readonly prisma: PrismaService) {}
 
-  semua(ditonton?: string): Promise<Film[]> {
-    const where =
+  semua(userId: string, ditonton?: string): Promise<Film[]> {
+    const status =
       ditonton === 'true'
         ? { sudahDitonton: true }
         : ditonton === 'false'
           ? { sudahDitonton: false }
           : {};
     return this.prisma.film.findMany({
-      where,
+      where: { userId, ...status },
       orderBy: { dibuatPada: 'desc' },
     });
   }
 
-  async satu(id: string): Promise<Film> {
-    const film = await this.prisma.film.findUnique({ where: { id } });
+  async satu(userId: string, id: string): Promise<Film> {
+    const film = await this.prisma.film.findFirst({ where: { id, userId } });
     if (!film) {
       throw new NotFoundException(`Film dengan id ${id} tidak ditemukan`);
     }
     return film;
   }
 
-  simpan(dto: CreateFilmDto): Promise<Film> {
+  simpan(userId: string, dto: CreateFilmDto): Promise<Film> {
     return this.prisma.film.create({
-      data: { ...dto, sudahDitonton: dto.sudahDitonton ?? false },
+      data: { ...dto, sudahDitonton: dto.sudahDitonton ?? false, userId },
     });
   }
 
-  async ubah(id: string, dto: UpdateFilmDto): Promise<Film> {
-    await this.satu(id);
+  async ubah(userId: string, id: string, dto: UpdateFilmDto): Promise<Film> {
+    await this.satu(userId, id);
     return this.prisma.film.update({ where: { id }, data: dto });
   }
 
-  async hapus(id: string): Promise<Film> {
-    await this.satu(id);
+  async hapus(userId: string, id: string): Promise<Film> {
+    await this.satu(userId, id);
     return this.prisma.film.delete({ where: { id } });
   }
 }

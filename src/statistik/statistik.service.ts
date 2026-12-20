@@ -5,12 +5,12 @@ import { PrismaService } from '../prisma/prisma.service';
 export class StatistikService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async films(minRating?: string) {
+  async films(userId: string, minRating?: string) {
     const batas = minRating === undefined ? undefined : Number(minRating);
     const filterRating =
       batas === undefined || Number.isNaN(batas)
-        ? {}
-        : { rating: { gte: batas } };
+        ? { userId }
+        : { userId, rating: { gte: batas } };
 
     const [total, sudah, rata, perGenre] = await Promise.all([
       this.prisma.film.count({ where: filterRating }),

@@ -412,3 +412,77 @@ button:disabled {
 .muat-lagi p {
   margin: 0;
 }
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem 1rem;
+}
+
+.auth-card {
+  width: min(100%, 380px);
+  display: grid;
+  gap: 1rem;
+}
+
+.ganti-mode {
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.kecil {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.film-form-wrap {
+  display: grid;
+  gap: 1rem;
+}
+
+.ai-box {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem;
+  border: 1px dashed var(--accent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+}
+
+.btn-ai {
+  justify-self: start;
+  background: var(--surface);
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.draf-ai {
+  padding: 0.7rem 0.8rem;
+  border-radius: 10px;
+  background: var(--wait-bg);
+  color: var(--wait);
+  font-size: 0.86rem;
+}
+
+.draf-ai ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.form-aksi {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.form-aksi .btn-primary {
+  flex: 1;
+}

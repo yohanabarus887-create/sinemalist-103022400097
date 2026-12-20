@@ -7,6 +7,16 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model User {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  passwordHash String
+  dibuatPada   DateTime @default(now())
+  films        Film[]
+
+  @@map("users")
+}
+
 model Film {
   id            String   @id @default(uuid())
   judul         String
@@ -16,6 +26,9 @@ model Film {
   sudahDitonton Boolean  @default(false)
   dibuatPada    DateTime @default(now())
   diubahPada    DateTime @updatedAt
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@index([userId])
   @@map("films")
 }

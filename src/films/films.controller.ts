@@ -7,37 +7,48 @@ import {
   Patch,
   Post,
   Query,
+  Req,
+  UseGuards,
 } from '@nestjs/common';
+import { AuthGuard, type AuthRequest } from '../auth/auth.guard';
 import { CreateFilmDto } from './dto/create-film.dto';
 import { UpdateFilmDto } from './dto/update-film.dto';
 import { FilmsService } from './films.service';
 
 @Controller('films')
+@UseGuards(AuthGuard)
 export class FilmsController {
   constructor(private readonly filmsService: FilmsService) {}
 
   @Get()
-  tampilkanSemua(@Query('ditonton') ditonton?: string) {
-    return this.filmsService.semua(ditonton);
+  tampilkanSemua(
+    @Req() req: AuthRequest,
+    @Query('ditonton') ditonton?: string,
+  ) {
+    return this.filmsService.semua(req.user.sub, ditonton);
   }
 
   @Get(':id')
-  tampilkanSatu(@Param('id') id: string) {
-    return this.filmsService.satu(id);
+  tampilkanSatu(@Req() req: AuthRequest, @Param('id') id: string) {
+    return this.filmsService.satu(req.user.sub, id);
   }
 
   @Post()
-  tambah(@Body() dto: CreateFilmDto) {
-    return this.filmsService.simpan(dto);
+  tambah(@Req() req: AuthRequest, @Body() dto: CreateFilmDto) {
+    return this.filmsService.simpan(req.user.sub, dto);
   }
 
   @Patch(':id')
-  ubah(@Param('id') id: string, @Body() dto: UpdateFilmDto) {
-    return this.filmsService.ubah(id, dto);
+  ubah(
+    @Req() req: AuthRequest,
+    @Param('id') id: string,
+    @Body() dto: UpdateFilmDto,
+  ) {
+    return this.filmsService.ubah(req.user.sub, id, dto);
   }
 
   @Delete(':id')
-  hapus(@Param('id') id: string) {
-    return this.filmsService.hapus(id);
+  hapus(@Req() req: AuthRequest, @Param('id') id: string) {
+    return this.filmsService.hapus(req.user.sub, id);
   }
 }
