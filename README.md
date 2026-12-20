@@ -14,6 +14,7 @@
 | Tugas 6 | Frontend React (Vite): component, state daftar film, form tambah | [frontend](frontend/README.md) |
 | Tugas 9 dan 10 | REST API NestJS, lalu data dipindah ke PostgreSQL dengan Prisma | [docs/tugas10](docs/tugas10/README.md) |
 | Tugas 12 | Frontend tersambung ke backend, unit test Vitest, dan optimisasi performa | [docs/tugas12](docs/tugas12/README.md) |
+| Tugas 13 | Login JWT dan fitur AI "Isi otomatis" (Groq) dengan normalisasi dan draf | [docs/tugas13](docs/tugas13/README.md) |
 
 ## Struktur repository
 
