@@ -1,17 +1,22 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { request } from './api.js'
 import FilmFilter from './components/FilmFilter.jsx'
 import FilmForm from './components/FilmForm.jsx'
 import FilmList from './components/FilmList.jsx'
 import Ringkasan from './components/Ringkasan.jsx'
+import { useDebouncedValue } from './hooks/useDebouncedValue.js'
 import { filterFilms } from './utils/filterFilms.js'
 import { hitungRingkasan } from './utils/hitungRingkasan.js'
+
+const PER_HALAMAN = 12
 
 export default function App() {
   const [films, setFilms] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [filter, setFilter] = useState({ query: '', status: 'semua', genre: 'semua' })
+  const [batas, setBatas] = useState(PER_HALAMAN)
+  const query = useDebouncedValue(filter.query, 300)
 
   useEffect(() => {
     request('/films')
@@ -20,16 +25,17 @@ export default function App() {
       .finally(() => setLoading(false))
   }, [])
 
-  function ubahFilter(field, value) {
+  const ubahFilter = useCallback((field, value) => {
     setFilter((prev) => ({ ...prev, [field]: value }))
-  }
+    setBatas(PER_HALAMAN)
+  }, [])
 
-  async function tambahFilm(data) {
+  const tambahFilm = useCallback(async (data) => {
     const baru = await request('/films', { method: 'POST', body: data })
     setFilms((prev) => [baru, ...prev])
-  }
+  }, [])
 
-  async function toggleFilm(film) {
+  const toggleFilm = useCallback(async (film) => {
     try {
       const hasil = await request(`/films/${film.id}`, {
         method: 'PATCH',
@@ -39,20 +45,31 @@ export default function App() {
     } catch (err) {
       setError(err.message)
     }
-  }
+  }, [])
 
-  async function hapusFilm(film) {
+  const hapusFilm = useCallback(async (film) => {
     try {
       await request(`/films/${film.id}`, { method: 'DELETE' })
       setFilms((prev) => prev.filter((f) => f.id !== film.id))
     } catch (err) {
       setError(err.message)
     }
-  }
+  }, [])
 
-  const tampil = filterFilms(films, filter)
-  const ringkasan = hitungRingkasan(tampil)
-  const genres = [...new Set(films.map((f) => f.genre))].sort((a, b) => a.localeCompare(b, 'id'))
+  const muatLagi = useCallback(() => setBatas((b) => b + PER_HALAMAN), [])
+
+  // useMemo: filter dan ringkasan hanya dihitung ulang kalau data atau filternya berubah,
+  // bukan setiap kali komponen di-render. Kata kunci yang dipakai sudah di-debounce.
+  const tampil = useMemo(
+    () => filterFilms(films, { query, status: filter.status, genre: filter.genre }),
+    [films, query, filter.status, filter.genre],
+  )
+  const ringkasan = useMemo(() => hitungRingkasan(tampil), [tampil])
+  const genres = useMemo(
+    () => [...new Set(films.map((f) => f.genre))].sort((a, b) => a.localeCompare(b, 'id')),
+    [films],
+  )
+  const halaman = useMemo(() => tampil.slice(0, batas), [tampil, batas])
 
   return (
     <div className="app">
@@ -81,9 +98,11 @@ export default function App() {
             <p className="kosong">Memuat film...</p>
           ) : (
             <FilmList
-              films={tampil}
+              films={halaman}
+              total={tampil.length}
               onToggle={toggleFilm}
               onDelete={hapusFilm}
+              onMuatLagi={muatLagi}
               emptyText={
                 films.length === 0
                   ? 'Belum ada film. Tambahkan film pertamamu lewat form.'

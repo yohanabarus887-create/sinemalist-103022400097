@@ -1,4 +1,6 @@
-export default function FilmCard({ film, onToggle, onDelete }) {
+import { memo } from 'react'
+
+function FilmCard({ film, onToggle, onDelete }) {
   return (
     <li className={`film${film.sudahDitonton ? ' film-sudah' : ''}`}>
       <div className="film-rating" aria-label={`Rating ${film.rating} dari 10`}>
@@ -29,3 +31,6 @@ export default function FilmCard({ film, onToggle, onDelete }) {
     </li>
   )
 }
+
+// memo: kartu tidak di-render ulang selama data film dan fungsi handler-nya tidak berubah
+export default memo(FilmCard)
