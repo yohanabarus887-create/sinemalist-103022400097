@@ -1,122 +1,63 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import FilmFilter from './components/FilmFilter.jsx'
+import FilmForm from './components/FilmForm.jsx'
+import FilmList from './components/FilmList.jsx'
+import Ringkasan from './components/Ringkasan.jsx'
+import { FILM_AWAL } from './data/filmAwal.js'
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [films, setFilms] = useState(FILM_AWAL)
+  const [filter, setFilter] = useState({ query: '', status: 'semua' })
+
+  function tambahFilm(data) {
+    const baru = { ...data, id: crypto.randomUUID() }
+    setFilms((prev) => [baru, ...prev])
+  }
+
+  function toggleFilm(id) {
+    setFilms((prev) => prev.map((f) => (f.id === id ? { ...f, sudahDitonton: !f.sudahDitonton } : f)))
+  }
+
+  function hapusFilm(id) {
+    setFilms((prev) => prev.filter((f) => f.id !== id))
+  }
+
+  function ubahFilter(field, value) {
+    setFilter((prev) => ({ ...prev, [field]: value }))
+  }
+
+  const kata = filter.query.trim().toLowerCase()
+  const tampil = films.filter((f) => {
+    if (filter.status === 'sudah' && !f.sudahDitonton) return false
+    if (filter.status === 'belum' && f.sudahDitonton) return false
+    return `${f.judul} ${f.genre}`.toLowerCase().includes(kata)
+  })
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="app">
+      <header className="topbar">
+        <div className="brand">
+          <span className="brand-logo" aria-hidden="true" />
+          <div>
+            <h1>SinemaList</h1>
+            <p>Daftar tontonan film pribadi</p>
+          </div>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
+      <main className="layout">
+        <section className="panel panel-form" aria-labelledby="judul-tambah">
+          <h2 id="judul-tambah">Tambah film</h2>
+          <FilmForm onTambah={tambahFilm} />
+        </section>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <section className="panel" aria-labelledby="judul-daftar">
+          <h2 id="judul-daftar">Daftar tontonan</h2>
+          <Ringkasan films={tampil} />
+          <FilmFilter query={filter.query} status={filter.status} onChange={ubahFilter} />
+          <FilmList films={tampil} onToggle={toggleFilm} onDelete={hapusFilm} />
+        </section>
+      </main>
+    </div>
   )
 }
-
-export default App
