@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - SinemaList</title>
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-sinema">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="index.html"><span class="logo">&#9654;</span>SinemaList</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama"
+        aria-controls="menuUtama" aria-expanded="false" aria-label="Buka menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuUtama">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="daftar.html">Daftar Film</a></li>
+          <li class="nav-item"><a class="nav-link" href="tambah.html">Tambah Film</a></li>
+        </ul>
+        <a class="btn btn-outline-light btn-sm" href="masuk.html">Masuk</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+      <div>
+        <h1 class="h3 mb-1">Dashboard</h1>
+        <p class="text-secondary mb-0">Ringkasan daftar tontonan film kamu.</p>
+      </div>
+      <a class="btn btn-sinema" href="tambah.html">+ Tambah film</a>
+    </div>
+
+    <!-- Kartu ringkasan: 2 kolom di HP, 4 kolom di layar lebar -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="card h-100 border-0 shadow-sm"><div class="card-body">
+          <p class="text-secondary small mb-1">Total film</p><p class="h3 mb-0">6</p>
+        </div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card h-100 border-0 shadow-sm"><div class="card-body">
+          <p class="text-secondary small mb-1">Sudah ditonton</p><p class="h3 mb-0 text-success">3</p>
+        </div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card h-100 border-0 shadow-sm"><div class="card-body">
+          <p class="text-secondary small mb-1">Belum ditonton</p><p class="h3 mb-0 text-warning">3</p>
+        </div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="card h-100 border-0 shadow-sm"><div class="card-body">
+          <p class="text-secondary small mb-1">Rata-rata rating</p><p class="h3 mb-0 text-sinema">7.5</p>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-header bg-white fw-semibold">Baru ditambahkan</div>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex align-items-center gap-3">
+              <span class="angka-rating sudah">8.0</span>
+              <div class="flex-grow-1"><div class="fw-semibold">Ngeri-Ngeri Sedap</div><div class="small text-secondary">2022 &middot; Komedi</div></div>
+              <span class="badge text-bg-success">Sudah ditonton</span>
+            </li>
+            <li class="list-group-item d-flex align-items-center gap-3">
+              <span class="angka-rating">7.0</span>
+              <div class="flex-grow-1"><div class="fw-semibold">Dilan 1990</div><div class="small text-secondary">2018 &middot; Romansa</div></div>
+              <span class="badge text-bg-warning">Belum ditonton</span>
+            </li>
+            <li class="list-group-item d-flex align-items-center gap-3">
+              <span class="angka-rating">7.8</span>
+              <div class="flex-grow-1"><div class="fw-semibold">Keluarga Cemara</div><div class="small text-secondary">2019 &middot; Drama</div></div>
+              <span class="badge text-bg-warning">Belum ditonton</span>
+            </li>
+            <li class="list-group-item d-flex align-items-center gap-3">
+              <span class="angka-rating">6.6</span>
+              <div class="flex-grow-1"><div class="fw-semibold">Pengabdi Setan</div><div class="small text-secondary">2017 &middot; Horor</div></div>
+              <span class="badge text-bg-warning">Belum ditonton</span>
+            </li>
+          </ul>
+          <div class="card-footer bg-white"><a href="daftar.html" class="text-sinema">Lihat semua film</a></div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-header bg-white fw-semibold">Film per genre</div>
+          <div class="card-body">
+            <div class="mb-3">
+              <div class="d-flex justify-content-between small"><span>Drama</span><span>2 film</span></div>
+              <div class="progress" role="progressbar" aria-label="Drama" aria-valuenow="2" aria-valuemin="0" aria-valuemax="6" style="height: 8px">
+                <div class="progress-bar" style="width: 33%"></div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between small"><span>Romansa</span><span>2 film</span></div>
+              <div class="progress" role="progressbar" aria-label="Romansa" aria-valuenow="2" aria-valuemin="0" aria-valuemax="6" style="height: 8px">
+                <div class="progress-bar" style="width: 33%"></div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between small"><span>Horor</span><span>1 film</span></div>
+              <div class="progress" role="progressbar" aria-label="Horor" aria-valuenow="1" aria-valuemin="0" aria-valuemax="6" style="height: 8px">
+                <div class="progress-bar" style="width: 17%"></div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between small"><span>Komedi</span><span>1 film</span></div>
+              <div class="progress" role="progressbar" aria-label="Komedi" aria-valuenow="1" aria-valuemin="0" aria-valuemax="6" style="height: 8px">
+                <div class="progress-bar" style="width: 17%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="h5 mt-5 mb-3">Rencana tonton minggu ini</h2>
+    <div class="row g-3">
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <span class="badge bg-sinema-muda text-sinema mb-2">Romansa</span>
+            <h3 class="h6 mb-1">Dilan 1990</h3>
+            <p class="small text-secondary mb-3">Rilis 2018 &middot; rating 7.0</p>
+            <button type="button" class="btn btn-outline-secondary btn-sm">Tandai sudah ditonton</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <span class="badge bg-sinema-muda text-sinema mb-2">Drama</span>
+            <h3 class="h6 mb-1">Keluarga Cemara</h3>
+            <p class="small text-secondary mb-3">Rilis 2019 &middot; rating 7.8</p>
+            <button type="button" class="btn btn-outline-secondary btn-sm">Tandai sudah ditonton</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <span class="badge bg-sinema-muda text-sinema mb-2">Horor</span>
+            <h3 class="h6 mb-1">Pengabdi Setan</h3>
+            <p class="small text-secondary mb-3">Rilis 2017 &middot; rating 6.6</p>
+            <button type="button" class="btn btn-outline-secondary btn-sm">Tandai sudah ditonton</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container py-4 text-center text-secondary small">
+    SinemaList &middot; kerangka tampilan Tugas 4 (Bootstrap 5), belum terhubung ke backend
+  </footer>
+
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

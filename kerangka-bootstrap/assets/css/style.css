@@ -1,0 +1,69 @@
+/* Warna utama SinemaList (merah kursi bioskop) */
+:root {
+  --sinema: #9e1b32;
+  --sinema-gelap: #811528;
+  --sinema-muda: #f8e7ea;
+}
+
+body {
+  background: #f2f1f4;
+}
+
+.navbar-sinema {
+  background: #1c1a22;
+}
+
+.navbar-brand .logo {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-right: 0.4rem;
+  border-radius: 8px;
+  background: var(--sinema);
+  font-size: 0.8rem;
+}
+
+.btn-sinema {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--sinema);
+  --bs-btn-border-color: var(--sinema);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--sinema-gelap);
+  --bs-btn-hover-border-color: var(--sinema-gelap);
+  --bs-btn-active-bg: var(--sinema-gelap);
+}
+
+.text-sinema {
+  color: var(--sinema) !important;
+}
+
+.bg-sinema-muda {
+  background: var(--sinema-muda);
+}
+
+.angka-rating {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #1c1a22;
+  color: #fff;
+  font-weight: 700;
+}
+
+.angka-rating.sudah {
+  background: var(--sinema);
+}
+
+.progress-bar {
+  background: var(--sinema);
+}
+
+.pagination {
+  --bs-pagination-color: var(--sinema);
+  --bs-pagination-hover-color: var(--sinema-gelap);
+  --bs-pagination-active-bg: var(--sinema);
+  --bs-pagination-active-border-color: var(--sinema);
+}

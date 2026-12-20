@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk - SinemaList</title>
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-sinema">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="index.html"><span class="logo">&#9654;</span>SinemaList</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama"
+        aria-controls="menuUtama" aria-expanded="false" aria-label="Buka menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuUtama">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="daftar.html">Daftar Film</a></li>
+          <li class="nav-item"><a class="nav-link" href="tambah.html">Tambah Film</a></li>
+        </ul>
+        <a class="btn btn-outline-light btn-sm" href="masuk.html">Masuk</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-sm-9 col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h1 class="h4 mb-1">Masuk</h1>
+            <p class="text-secondary">Masuk untuk melihat daftar tontonanmu.</p>
+            <form>
+              <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" class="form-control" id="username" autocomplete="username">
+              </div>
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" autocomplete="current-password">
+              </div>
+              <button type="submit" class="btn btn-sinema w-100">Masuk</button>
+            </form>
+            <p class="small text-center text-secondary mt-3 mb-0">Belum punya akun? <a href="#" class="text-sinema">Daftar</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container py-4 text-center text-secondary small">
+    SinemaList &middot; kerangka tampilan Tugas 4 (Bootstrap 5), belum terhubung ke backend
+  </footer>
+
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

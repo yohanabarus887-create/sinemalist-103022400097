@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tambah Film - SinemaList</title>
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-sinema">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="index.html"><span class="logo">&#9654;</span>SinemaList</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama"
+        aria-controls="menuUtama" aria-expanded="false" aria-label="Buka menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuUtama">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="daftar.html">Daftar Film</a></li>
+          <li class="nav-item"><a class="nav-link active" href="tambah.html" aria-current="page">Tambah Film</a></li>
+        </ul>
+        <a class="btn btn-outline-light btn-sm" href="masuk.html">Masuk</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h1 class="h4 mb-1">Tambah Film</h1>
+            <p class="text-secondary">Catat film yang sudah atau mau kamu tonton.</p>
+            <form>
+              <div class="mb-3">
+                <label for="judul" class="form-label">Judul</label>
+                <input type="text" class="form-control" id="judul" placeholder="Contoh: Agak Laen" required>
+              </div>
+              <div class="mb-3">
+                <label for="genre" class="form-label">Genre</label>
+                <select class="form-select" id="genre" required>
+                  <option value="">Pilih genre</option>
+                  <option>Aksi</option>
+                  <option>Animasi</option>
+                  <option>Dokumenter</option>
+                  <option>Drama</option>
+                  <option>Fiksi Ilmiah</option>
+                  <option>Horor</option>
+                  <option>Keluarga</option>
+                  <option>Komedi</option>
+                  <option>Petualangan</option>
+                  <option>Romansa</option>
+                  <option>Thriller</option>
+                  <option>Lainnya</option>
+                </select>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                  <label for="tahun" class="form-label">Tahun rilis</label>
+                  <input type="number" class="form-control" id="tahun" min="1900" max="2030" placeholder="2024">
+                </div>
+                <div class="col-sm-6">
+                  <label for="rating" class="form-label">Rating (0-10)</label>
+                  <input type="number" class="form-control" id="rating" min="0" max="10" step="0.1" placeholder="8.5">
+                </div>
+              </div>
+              <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" id="sudahDitonton">
+                <label class="form-check-label" for="sudahDitonton">Sudah ditonton</label>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-sinema">Simpan film</button>
+                <a class="btn btn-outline-secondary" href="daftar.html">Batal</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card border-0 bg-sinema-muda">
+          <div class="card-body">
+            <h2 class="h6 text-sinema">Tips mengisi</h2>
+            <ul class="small mb-0 ps-3">
+              <li>Rating diisi angka 0 sampai 10, boleh pakai desimal.</li>
+              <li>Centang "Sudah ditonton" kalau filmnya sudah kamu tonton.</li>
+              <li>Genre yang tidak ada di daftar pilih "Lainnya".</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container py-4 text-center text-secondary small">
+    SinemaList &middot; kerangka tampilan Tugas 4 (Bootstrap 5), belum terhubung ke backend
+  </footer>
+
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
