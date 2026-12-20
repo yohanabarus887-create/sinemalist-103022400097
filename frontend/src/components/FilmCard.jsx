@@ -14,13 +14,13 @@ export default function FilmCard({ film, onToggle, onDelete }) {
         </span>
       </div>
       <div className="film-aksi">
-        <button type="button" className="btn-ghost" onClick={() => onToggle(film.id)}>
+        <button type="button" className="btn-ghost" onClick={() => onToggle(film)}>
           {film.sudahDitonton ? 'Tandai belum' : 'Tandai sudah'}
         </button>
         <button
           type="button"
           className="btn-ghost btn-hapus"
-          onClick={() => onDelete(film.id)}
+          onClick={() => onDelete(film)}
           aria-label={`Hapus ${film.judul}`}
         >
           Hapus

@@ -17,7 +17,7 @@ export class FilmsService {
           : {};
     return this.prisma.film.findMany({
       where,
-      orderBy: { dibuatPada: 'asc' },
+      orderBy: { dibuatPada: 'desc' },
     });
   }
 

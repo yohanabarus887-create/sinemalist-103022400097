@@ -1,11 +1,14 @@
 import { useState } from 'react'
 import { GENRE } from '../utils/genre.js'
+import { validateFilm } from '../utils/validasiFilm.js'
 
 const KOSONG = { judul: '', genre: '', tahun: '', rating: '', sudahDitonton: false }
 
-export default function FilmForm({ onTambah }) {
+export default function FilmForm({ onSubmit }) {
   const [form, setForm] = useState(KOSONG)
-  const [error, setError] = useState('')
+  const [errors, setErrors] = useState({})
+  const [pesan, setPesan] = useState('')
+  const [saving, setSaving] = useState(false)
 
   function ubah(field) {
     return (e) => {
@@ -14,39 +17,36 @@ export default function FilmForm({ onTambah }) {
     }
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
-    const tahun = Number(form.tahun)
-    const rating = Number(form.rating.replace(',', '.'))
+    setPesan('')
+    const hasil = validateFilm(form)
+    setErrors(hasil.errors)
+    if (!hasil.valid) return
 
-    if (form.judul.trim() === '' || form.genre === '') {
-      setError('Judul dan genre wajib diisi.')
-      return
+    setSaving(true)
+    try {
+      await onSubmit(hasil.data)
+      setForm(KOSONG)
+      setPesan(`"${hasil.data.judul}" ditambahkan.`)
+    } catch (err) {
+      setErrors({ umum: err.message })
+    } finally {
+      setSaving(false)
     }
-    if (!Number.isInteger(tahun) || tahun < 1900 || tahun > 2030) {
-      setError('Tahun harus antara 1900 dan 2030.')
-      return
-    }
-    if (form.rating === '' || Number.isNaN(rating) || rating < 0 || rating > 10) {
-      setError('Rating harus angka 0 sampai 10.')
-      return
-    }
-
-    onTambah({ judul: form.judul.trim(), genre: form.genre, tahun, rating, sudahDitonton: form.sudahDitonton })
-    setForm(KOSONG)
-    setError('')
   }
 
   return (
     <form className="film-form" onSubmit={handleSubmit} noValidate>
       <label>
         Judul
-        <input value={form.judul} onChange={ubah('judul')} maxLength={200} placeholder="Contoh: Agak Laen" />
+        <input value={form.judul} onChange={ubah('judul')} maxLength={200} aria-invalid={!!errors.judul} />
+        {errors.judul && <span className="field-error">{errors.judul}</span>}
       </label>
 
       <label>
         Genre
-        <select value={form.genre} onChange={ubah('genre')}>
+        <select value={form.genre} onChange={ubah('genre')} aria-invalid={!!errors.genre}>
           <option value="">Pilih genre</option>
           {GENRE.map((g) => (
             <option key={g} value={g}>
@@ -54,16 +54,19 @@ export default function FilmForm({ onTambah }) {
             </option>
           ))}
         </select>
+        {errors.genre && <span className="field-error">{errors.genre}</span>}
       </label>
 
       <div className="form-baris">
         <label>
           Tahun
-          <input inputMode="numeric" value={form.tahun} onChange={ubah('tahun')} placeholder="2024" />
+          <input inputMode="numeric" value={form.tahun} onChange={ubah('tahun')} placeholder="2019" aria-invalid={!!errors.tahun} />
+          {errors.tahun && <span className="field-error">{errors.tahun}</span>}
         </label>
         <label>
           Rating (0-10)
-          <input inputMode="decimal" value={form.rating} onChange={ubah('rating')} placeholder="8.5" />
+          <input inputMode="decimal" value={form.rating} onChange={ubah('rating')} placeholder="7.5" aria-invalid={!!errors.rating} />
+          {errors.rating && <span className="field-error">{errors.rating}</span>}
         </label>
       </div>
 
@@ -72,10 +75,11 @@ export default function FilmForm({ onTambah }) {
         Sudah ditonton
       </label>
 
-      {error && <p className="alert">{error}</p>}
+      {errors.umum && <p className="alert">{errors.umum}</p>}
+      {pesan && <p className="notice">{pesan}</p>}
 
-      <button type="submit" className="btn-primary">
-        Tambah
+      <button type="submit" className="btn-primary" disabled={saving}>
+        {saving ? 'Menyimpan...' : 'Simpan film'}
       </button>
     </form>
   )

@@ -1,37 +1,58 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { request } from './api.js'
 import FilmFilter from './components/FilmFilter.jsx'
 import FilmForm from './components/FilmForm.jsx'
 import FilmList from './components/FilmList.jsx'
 import Ringkasan from './components/Ringkasan.jsx'
-import { FILM_AWAL } from './data/filmAwal.js'
+import { filterFilms } from './utils/filterFilms.js'
+import { hitungRingkasan } from './utils/hitungRingkasan.js'
 
 export default function App() {
-  const [films, setFilms] = useState(FILM_AWAL)
-  const [filter, setFilter] = useState({ query: '', status: 'semua' })
+  const [films, setFilms] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [filter, setFilter] = useState({ query: '', status: 'semua', genre: 'semua' })
 
-  function tambahFilm(data) {
-    const baru = { ...data, id: crypto.randomUUID() }
-    setFilms((prev) => [baru, ...prev])
-  }
-
-  function toggleFilm(id) {
-    setFilms((prev) => prev.map((f) => (f.id === id ? { ...f, sudahDitonton: !f.sudahDitonton } : f)))
-  }
-
-  function hapusFilm(id) {
-    setFilms((prev) => prev.filter((f) => f.id !== id))
-  }
+  useEffect(() => {
+    request('/films')
+      .then(setFilms)
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false))
+  }, [])
 
   function ubahFilter(field, value) {
     setFilter((prev) => ({ ...prev, [field]: value }))
   }
 
-  const kata = filter.query.trim().toLowerCase()
-  const tampil = films.filter((f) => {
-    if (filter.status === 'sudah' && !f.sudahDitonton) return false
-    if (filter.status === 'belum' && f.sudahDitonton) return false
-    return `${f.judul} ${f.genre}`.toLowerCase().includes(kata)
-  })
+  async function tambahFilm(data) {
+    const baru = await request('/films', { method: 'POST', body: data })
+    setFilms((prev) => [baru, ...prev])
+  }
+
+  async function toggleFilm(film) {
+    try {
+      const hasil = await request(`/films/${film.id}`, {
+        method: 'PATCH',
+        body: { sudahDitonton: !film.sudahDitonton },
+      })
+      setFilms((prev) => prev.map((f) => (f.id === hasil.id ? hasil : f)))
+    } catch (err) {
+      setError(err.message)
+    }
+  }
+
+  async function hapusFilm(film) {
+    try {
+      await request(`/films/${film.id}`, { method: 'DELETE' })
+      setFilms((prev) => prev.filter((f) => f.id !== film.id))
+    } catch (err) {
+      setError(err.message)
+    }
+  }
+
+  const tampil = filterFilms(films, filter)
+  const ringkasan = hitungRingkasan(tampil)
+  const genres = [...new Set(films.map((f) => f.genre))].sort((a, b) => a.localeCompare(b, 'id'))
 
   return (
     <div className="app">
@@ -48,14 +69,28 @@ export default function App() {
       <main className="layout">
         <section className="panel panel-form" aria-labelledby="judul-tambah">
           <h2 id="judul-tambah">Tambah film</h2>
-          <FilmForm onTambah={tambahFilm} />
+          <FilmForm onSubmit={tambahFilm} />
         </section>
 
         <section className="panel" aria-labelledby="judul-daftar">
           <h2 id="judul-daftar">Daftar tontonan</h2>
-          <Ringkasan films={tampil} />
-          <FilmFilter query={filter.query} status={filter.status} onChange={ubahFilter} />
-          <FilmList films={tampil} onToggle={toggleFilm} onDelete={hapusFilm} />
+          <Ringkasan ringkasan={ringkasan} totalSemua={films.length} />
+          <FilmFilter {...filter} genres={genres} onChange={ubahFilter} />
+          {error && <p className="alert">{error}</p>}
+          {loading ? (
+            <p className="kosong">Memuat film...</p>
+          ) : (
+            <FilmList
+              films={tampil}
+              onToggle={toggleFilm}
+              onDelete={hapusFilm}
+              emptyText={
+                films.length === 0
+                  ? 'Belum ada film. Tambahkan film pertamamu lewat form.'
+                  : 'Tidak ada film yang cocok dengan pencarian.'
+              }
+            />
+          )}
         </section>
       </main>
     </div>

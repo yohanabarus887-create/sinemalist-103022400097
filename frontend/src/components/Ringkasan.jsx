@@ -1,20 +1,21 @@
-export default function Ringkasan({ films }) {
-  const sudah = films.filter((f) => f.sudahDitonton).length
-  const rata = films.length === 0 ? '-' : (films.reduce((total, f) => total + f.rating, 0) / films.length).toFixed(1)
-
+export default function Ringkasan({ ringkasan, totalSemua }) {
+  const rata = ringkasan.rataRating === null ? '-' : ringkasan.rataRating.toFixed(1)
   return (
     <dl className="ringkasan">
       <div>
         <dt>Film</dt>
-        <dd>{films.length}</dd>
+        <dd>
+          {ringkasan.total}
+          {ringkasan.total !== totalSemua && <small> dari {totalSemua}</small>}
+        </dd>
       </div>
       <div>
         <dt>Sudah ditonton</dt>
-        <dd>{sudah}</dd>
+        <dd>{ringkasan.sudah}</dd>
       </div>
       <div>
         <dt>Belum ditonton</dt>
-        <dd>{films.length - sudah}</dd>
+        <dd>{ringkasan.belum}</dd>
       </div>
       <div>
         <dt>Rata-rata rating</dt>

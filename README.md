@@ -11,12 +11,14 @@
 | Tugas | Isi | Dokumentasi |
 |---|---|---|
 | Tugas 4 | Kerangka tampilan dengan Bootstrap 5 | [docs/tugas4](docs/tugas4/README.md) |
+| Tugas 6 | Frontend React (Vite): component, state daftar film, form tambah | [frontend](frontend/README.md) |
 | Tugas 9 dan 10 | REST API NestJS, lalu data dipindah ke PostgreSQL dengan Prisma | [docs/tugas10](docs/tugas10/README.md) |
 
 ## Struktur repository
 
 ```
 kerangka-bootstrap/   kerangka tampilan HTML + Bootstrap (Tugas 4)
+frontend/             frontend React + Vite (Tugas 6 dan seterusnya)
 src/                  backend NestJS
 prisma/               schema, migrasi, dan seed database
 docs/                 dokumentasi dan screenshot setiap tugas
