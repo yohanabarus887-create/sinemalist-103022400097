@@ -8,7 +8,9 @@ import { AiService } from './ai.service';
 
 function buatService(apiKey: string | undefined) {
   const config = {
-    get: jest.fn().mockReturnValue(apiKey),
+    get: jest.fn((key: string, bawaan?: string) =>
+      key === 'AI_API_KEY' ? apiKey : bawaan,
+    ),
   } as unknown as ConfigService;
   return new AiService(config);
 }

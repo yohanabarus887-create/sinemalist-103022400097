@@ -1,4 +1,12 @@
-const API_URL = 'http://localhost:3000'
+// Alamat backend diambil dari environment variable saat build (VITE_API_URL).
+// Untuk development nilainya ada di frontend/.env.development.
+function alamatApi(nilai = '') {
+  const bersih = nilai.trim().replace(/\/+$/, '')
+  if (bersih === '') return ''
+  return /^https?:\/\//.test(bersih) ? bersih : `https://${bersih}`
+}
+
+const API_URL = alamatApi(import.meta.env.VITE_API_URL)
 
 export class ApiError extends Error {
   constructor(message, status) {

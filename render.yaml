@@ -1,0 +1,47 @@
+# Blueprint Render: database PostgreSQL, backend NestJS, dan frontend React (static site).
+databases:
+  - name: sinemalist-db
+    plan: free
+    region: singapore
+    databaseName: sinemalist
+    user: sinemalist
+    ipAllowList: []
+
+services:
+  - type: web
+    name: sinemalist-103022400097-api
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && npm run start:prod
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sinemalist-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      - key: FRONTEND_URL
+        value: https://sinemalist-103022400097.onrender.com
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_API_URL
+        value: https://api.groq.com/openai/v1/chat/completions
+      - key: AI_MODEL
+        value: openai/gpt-oss-20b
+
+  - type: web
+    name: sinemalist-103022400097
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://sinemalist-103022400097-api.onrender.com

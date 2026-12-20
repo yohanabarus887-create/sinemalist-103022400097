@@ -9,8 +9,6 @@ import { ConfigService } from '@nestjs/config';
 import { type HasilNormalisasi, normalisasiDrafFilm } from './ai.normalize';
 import { GENRE } from './genre';
 
-const AI_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const AI_MODEL = 'openai/gpt-oss-20b';
 const BATAS_WAKTU_MS = 20000;
 
 const SYSTEM_PROMPT = [
@@ -40,16 +38,22 @@ export class AiService {
     // Tag pembatas dibuang dari input supaya pengguna tidak bisa "menutup" tag lebih awal.
     const bersih = teks.replace(/<\/?teks_pengguna>/gi, ' ').trim();
 
+    const apiUrl = this.config.get<string>(
+      'AI_API_URL',
+      'https://api.groq.com/openai/v1/chat/completions',
+    );
+    const model = this.config.get<string>('AI_MODEL', 'openai/gpt-oss-20b');
+
     let res: Response;
     try {
-      res = await fetch(AI_API_URL, {
+      res = await fetch(apiUrl, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${apiKey}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          model: AI_MODEL,
+          model,
           temperature: 0,
           max_tokens: 1000,
           response_format: { type: 'json_object' },
